@@ -1,0 +1,68 @@
+# ============================================================
+# YOLO26 Training Configuration — Military Object Detection
+# ============================================================
+
+# --- Model ---
+model: yolo26m.pt          # YOLOv11x as YOLO26 proxy via Ultralytics
+                            # (update to yolo26 weights path if available)
+
+# --- Dataset ---
+data: /home/vishnu/Internship_Project/dataset/data.yaml
+
+# --- Core Training Params ---
+epochs: 30
+patience: 20               # Early stopping: stop if no improvement for 20 epochs
+batch: 8                  # Safe for RTX 4070 8GB VRAM; bump to 24 if VRAM allows
+imgsz: 640
+workers: 8
+
+# --- Optimizer ---
+optimizer: AdamW
+lr0: 0.001                 # Initial learning rate
+lrf: 0.01                  # Final LR = lr0 * lrf
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# --- Class Imbalance: Augmentation Strategy ---
+# Heavy augmentation to compensate for artillery (606) and military_truck (1489)
+mosaic: 1.0                # Mosaic augmentation (combines 4 images) — helps rare classes
+copy_paste: 0.1            # Copy-paste augmentation — great for rare object instances
+mixup: 0.05                # MixUp — slight regularization benefit
+
+# --- Standard Augmentation ---
+hsv_h: 0.015               # Hue augmentation
+hsv_s: 0.7                 # Saturation augmentation
+hsv_v: 0.4                 # Value/brightness augmentation
+degrees: 10.0              # Rotation (military objects can be at various angles)
+translate: 0.1             # Translation
+scale: 0.5                 # Scale jitter
+shear: 2.0                 # Shear
+perspective: 0.0001        # Perspective distortion
+flipud: 0.1                # Vertical flip (aircraft can be viewed from below)
+fliplr: 0.5                # Horizontal flip
+
+# --- Output ---
+project: results/yolo26
+name: run1
+save: true
+save_period: 10            # Save checkpoint every 10 epochs
+plots: true                # Generate training plots
+val: true
+
+# --- Hardware ---
+device: 0                  # GPU 0 (RTX 4070)
+amp: true                  # Automatic Mixed Precision — saves VRAM, speeds training
+
+# --- Misc ---
+exist_ok: false
+pretrained: true
+verbose: true
+seed: 42
+deterministic: true
+single_cls: false
+rect: false
+cos_lr: true               # Cosine LR schedule — smoother convergence
+close_mosaic: 10           # Disable mosaic in last 10 epochs for stable fine-tuning

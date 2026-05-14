@@ -1,0 +1,63 @@
+# ============================================================
+# RT-DETRv2 Training Configuration — Military Object Detection
+# ============================================================
+
+# --- Model ---
+model: rtdetr-l.pt         # RT-DETRv2 Extra-large via Ultralytics
+
+# --- Dataset ---
+data: /home/vishnu/Internship_Project/dataset/data.yaml
+
+# --- Core Training Params ---
+epochs: 15
+patience: 8
+batch: 4                   # RT-DETR is heavier than YOLO; 8 is safe for 8GB VRAM
+imgsz: 640
+workers: 12
+
+# --- Optimizer ---
+optimizer: AdamW
+lr0: 0.0001                # RT-DETR prefers lower LR than YOLO
+lrf: 0.01
+momentum: 0.9
+weight_decay: 0.0001
+warmup_epochs: 2.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# --- Augmentation (RT-DETR standard) ---
+# Note: RT-DETR doesn't use mosaic by default (transformer-based)
+mosaic: 0.0                # Disabled for RT-DETR (can destabilize attention)
+copy_paste: 0.3            # Still useful for rare classes
+mixup: 0.0
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 10.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+flipud: 0.1
+fliplr: 0.5
+
+# --- Output ---
+project: results/rtdetr
+name: run1
+save: true
+save_period: 10
+plots: true
+val: true
+
+# --- Hardware ---
+device: 0
+amp: true                 # Mixed precision training for faster speed and lower VRAM usage
+
+# --- Misc ---
+exist_ok: false
+pretrained: true
+verbose: true
+seed: 42
+deterministic: true
+single_cls: false
+cos_lr: true
+close_mosaic: 0            # Not applicable for RT-DETR

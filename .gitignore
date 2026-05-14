@@ -1,0 +1,84 @@
+# ========================================
+# Professional .gitignore for CV Project
+# Stack: Python, PyTorch, Ultralytics, TensorRT, OpenCV
+# ========================================
+
+# ----------------------------------------
+# 1. Project-Specific Large Dirs & Files (MUST IGNORE)
+# ----------------------------------------
+dataset_refined/
+outputs/
+runs/
+archive/
+requirements_full.txt
+test_videos/
+weights/
+
+# Model Weights & Exported Models
+*.pt
+*.engine
+*.onnx
+*.weights
+*.pb
+*.h5
+
+# ----------------------------------------
+# 2. Python Core & Caches
+# ----------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# ----------------------------------------
+# 3. Jupyter Notebooks
+# ----------------------------------------
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ----------------------------------------
+# 4. PyTorch / Machine Learning
+# ----------------------------------------
+# PyTorch checkpoints and profiler traces
+*.pth
+*.ckpt
+*.profiler
+
+# TensorBoard logs
+*events.out.tfevents.*
+
+# Ultralytics cache
+*.cache
+
+# ----------------------------------------
+# 5. OS / IDE / Editors
+# ----------------------------------------
+# VSCode
+.vscode/
+*.code-workspace
+.history/
+
+# Linux / WSL / Mac
+.DS_Store
+*~
+*.swp
+
+# ----------------------------------------
+# 6. Temporary & Build Files
+# ----------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+tmp/
+temp/
+*.egg-info/
+.eggs/
+dist/
+build/
